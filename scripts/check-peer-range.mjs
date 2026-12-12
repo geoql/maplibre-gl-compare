@@ -9,10 +9,15 @@
 // devDependencies are free to move to the newest; only the peer range is pinned.
 import { readFileSync } from 'node:fs';
 
+/** @type {Record<string, string>} */
 const PUBLISHED = { 'maplibre-gl': '>=2.0.0' };
 
-const pkg = JSON.parse(
-  readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+const source = readFileSync(
+  new URL('../package.json', import.meta.url),
+  'utf8',
+);
+const pkg = /** @type {{ peerDependencies?: Record<string, string> }} */ (
+  JSON.parse(source)
 );
 const actual = pkg.peerDependencies ?? {};
 const names = [
@@ -32,4 +37,6 @@ if (wrong.length > 0) {
   process.exit(1);
 }
 
-console.log(`peer range matches what npm holds: ${JSON.stringify(actual)}`);
+process.stdout.write(
+  `peer range matches what npm holds: ${JSON.stringify(actual)}\n`,
+);
