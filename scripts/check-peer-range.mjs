@@ -1,0 +1,35 @@
+// The peer range is part of what a consumer installs against: narrowing it makes
+// `npm install` fail (ERESOLVE) in a project that runs an older maplibre-gl.
+//
+// The 12 Dec 2026 dependency sweep narrowed this from `>=2.0.0` to `^6.22.0` in a
+// patch release, and its own message said the published surface had not changed.
+// This guard holds the range to what npm serves today, so a change has to be made
+// on purpose: edit PUBLISHED *and* let the release be a breaking one (`feat!:`, or
+// a BREAKING CHANGE footer) so release-please bumps the minor, never a patch.
+// devDependencies are free to move to the newest; only the peer range is pinned.
+import { readFileSync } from 'node:fs';
+
+const PUBLISHED = { 'maplibre-gl': '>=2.0.0' };
+
+const pkg = JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+);
+const actual = pkg.peerDependencies ?? {};
+const names = [
+  ...new Set([...Object.keys(PUBLISHED), ...Object.keys(actual)]),
+].sort();
+const wrong = names.filter((name) => PUBLISHED[name] !== actual[name]);
+
+if (wrong.length > 0) {
+  for (const name of wrong) {
+    console.error(
+      `peer range changed for ${name}: npm holds ${PUBLISHED[name] ?? '(none)'}, package.json says ${actual[name] ?? '(none)'}`,
+    );
+  }
+  console.error(
+    'A peer range is part of the published contract. Restore it, or ship this as a breaking release (feat! / BREAKING CHANGE), not a patch.',
+  );
+  process.exit(1);
+}
+
+console.log(`peer range matches what npm holds: ${JSON.stringify(actual)}`);
