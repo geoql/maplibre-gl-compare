@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.7](https://github.com/geoql/maplibre-gl-compare/compare/v0.0.6...v0.0.7) (2026-12-12)
+
+
+### Miscellaneous
+
+* **deps:** upgrade every dependency to its latest release ([#39](https://github.com/geoql/maplibre-gl-compare/issues/39)) ([effbe4e](https://github.com/geoql/maplibre-gl-compare/commit/effbe4ea0ac18e662df36bc5902faa95a653384d))
+
 ## [0.0.6](https://github.com/geoql/maplibre-gl-compare/compare/v0.0.5...v0.0.6) (2026-10-28)
 
 

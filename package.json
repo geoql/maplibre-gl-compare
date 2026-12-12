@@ -1,6 +1,6 @@
 {
   "name": "@geoql/maplibre-gl-compare",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "private": false,
   "description": "Swipe-style map comparison control for MapLibre GL JS",
   "keywords": [

@@ -1,6 +1,6 @@
 {
   "name": "@geoql/maplibre-gl-compare",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "exports": "./dist/index.js",
   "publish": {
     "include": [
