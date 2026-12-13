@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.0.7](https://github.com/geoql/maplibre-gl-compare/compare/v0.0.6...v0.0.7) (2026-12-12)
+
+
+### Bug Fixes
+
+* **release:** keep the published peer range, and let GitHub sign the release ([98ab582](https://github.com/geoql/maplibre-gl-compare/commit/98ab5829cabbeb535c5f12810dd0f4a3f0adf1e7))
+* **release:** keep the published peer range, and let GitHub sign the release ([105a279](https://github.com/geoql/maplibre-gl-compare/commit/105a279cdaa8f3a0ee6bd5ce12f286f04d9920e9))
+* **release:** the peer guard writes to stdout and narrows the parsed JSON ([0cefe92](https://github.com/geoql/maplibre-gl-compare/commit/0cefe92604ab35636f3be207b3c7637e2cbf790f))
+
+
+### Miscellaneous
+
+* **deps:** upgrade every dependency to its latest release ([#39](https://github.com/geoql/maplibre-gl-compare/issues/39)) ([effbe4e](https://github.com/geoql/maplibre-gl-compare/commit/effbe4ea0ac18e662df36bc5902faa95a653384d))
+
 ## [0.0.6](https://github.com/geoql/maplibre-gl-compare/compare/v0.0.5...v0.0.6) (2026-10-28)
 
 
