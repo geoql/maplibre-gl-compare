@@ -10,7 +10,7 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist": "^6.0.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@geoql/maplibre-gl-compare": "workspace:*",
     "maplibre-gl": "^6.22.0"
